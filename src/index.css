@@ -1,0 +1,161 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Syne:wght@700;800&display=swap');
+
+@layer base {
+  :root {
+    --background: 220 50% 4%;
+    --foreground: 228 33% 95%;
+
+    --card: 222 30% 10%;
+    --card-foreground: 228 33% 95%;
+
+    --popover: 222 30% 10%;
+    --popover-foreground: 228 33% 95%;
+
+    --primary: 228 76% 45%;
+    --primary-foreground: 228 33% 95%;
+
+    --secondary: 22 90% 43%;
+    --secondary-foreground: 228 33% 95%;
+
+    --muted: 220 30% 12%;
+    --muted-foreground: 220 10% 55%;
+
+    --accent: 228 76% 45%;
+    --accent-foreground: 228 33% 95%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 210 40% 98%;
+
+    --success: 160 60% 45%;
+    --success-foreground: 160 60% 95%;
+
+    --border: 0 0% 100% / 0.07;
+    --input: 0 0% 100% / 0.07;
+    --ring: 228 76% 45%;
+
+    --radius: 0.75rem;
+
+    --sidebar-background: 222 35% 7%;
+    --sidebar-foreground: 228 33% 95%;
+    --sidebar-primary: 228 76% 45%;
+    --sidebar-primary-foreground: 228 33% 95%;
+    --sidebar-accent: 228 76% 45%;
+    --sidebar-accent-foreground: 228 33% 95%;
+    --sidebar-border: 0 0% 100% / 0.07;
+    --sidebar-ring: 228 76% 45%;
+
+    --dzm-bg: #080c14;
+    --dzm-sidebar: #0d1321;
+    --dzm-card: #131927;
+    --dzm-blue: #1a3fcc;
+    --dzm-orange: #d4600a;
+    --dzm-text: #eef0f6;
+    --dzm-border: rgba(255, 255, 255, 0.07);
+
+    --font-display: 'Syne', sans-serif;
+    --font-body: 'DM Sans', sans-serif;
+
+    --ease-smooth: cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    font-family: var(--font-body);
+    background-color: var(--dzm-bg);
+    color: var(--dzm-text);
+  }
+
+  .font-display {
+    font-family: var(--font-display);
+  }
+}
+
+@layer components {
+  .dzm-card {
+    background: var(--dzm-card);
+    border: 1px solid var(--dzm-border);
+    border-radius: var(--radius);
+    overflow: hidden;
+    position: relative;
+  }
+
+  .dzm-card-glow {
+    box-shadow: 0 0 20px rgba(26, 63, 204, 0.1);
+  }
+
+  .dzm-glass {
+    background: rgba(19, 25, 39, 0.8);
+    backdrop-filter: blur(12px);
+    border: 1px solid var(--dzm-border);
+  }
+
+  .dzm-input {
+    @apply w-full rounded-lg p-3 outline-none transition-all;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid var(--dzm-border);
+  }
+
+  .dzm-input:focus {
+    border-color: var(--dzm-blue);
+    box-shadow: 0 0 0 2px rgba(26, 63, 204, 0.2);
+  }
+
+  .dzm-btn-primary {
+    @apply px-4 py-2 rounded-lg font-medium transition-all;
+    background: var(--dzm-blue);
+    color: white;
+  }
+
+  .dzm-btn-primary:hover {
+    background: #2050dd;
+    box-shadow: 0 4px 15px rgba(26, 63, 204, 0.3);
+  }
+
+  .dzm-badge-blue {
+    @apply px-2 py-0.5 rounded text-[10px] font-bold;
+    background: rgba(26, 63, 204, 0.2);
+    color: var(--dzm-blue);
+  }
+
+  .dzm-badge-orange {
+    @apply px-2 py-0.5 rounded text-[10px] font-bold;
+    background: rgba(212, 96, 10, 0.2);
+    color: var(--dzm-orange);
+  }
+
+  .dzm-badge-success {
+    @apply px-2 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider border;
+    background: rgba(16, 185, 129, 0.1);
+    color: #10b981;
+    border-color: rgba(16, 185, 129, 0.2);
+  }
+
+  .dzm-badge-warning {
+    @apply px-2 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider border;
+    background: rgba(245, 158, 11, 0.1);
+    color: #f59e0b;
+    border-color: rgba(245, 158, 11, 0.2);
+  }
+
+  .dzm-badge-danger {
+    @apply px-2 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider border;
+    background: rgba(239, 68, 68, 0.1);
+    color: #ef4444;
+    border-color: rgba(239, 68, 68, 0.2);
+  }
+}
+
+/* Scrollbar */
+.custom-scrollbar::-webkit-scrollbar { width: 6px; }
+.custom-scrollbar::-webkit-scrollbar-track { background: transparent; }
+.custom-scrollbar::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.1); border-radius: 10px; }
+.custom-scrollbar::-webkit-scrollbar-thumb:hover { background: rgba(255,255,255,0.2); }
